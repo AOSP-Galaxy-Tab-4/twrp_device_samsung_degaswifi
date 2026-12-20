@@ -42,7 +42,7 @@ BOARD_SUPPRESS_SECURE_ERASE := true
 # Recovery
 TARGET_RECOVERY_FSTAB := device/samsung/degaswifi/recovery.fstab
 TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
-TARGET_USE_CUSTOM_LUN_FILE_PATH := "/sys/class/android_usb/android0/f_mass_storage/lun/file"
+TARGET_USE_CUSTOM_LUN_FILE_PATH := "/sys/class/android_usb/android0/f_mass_storage/lun%d/file"
 
 # TWRP
 TW_THEME := portrait_mdpi
