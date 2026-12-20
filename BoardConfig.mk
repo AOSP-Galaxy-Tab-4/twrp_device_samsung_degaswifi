@@ -1,75 +1,65 @@
-USE_CAMERA_STUB := true
-
-# inherit from the proprietary version
-#-include vendor/samsung/degaswifi/BoardConfigVendor.mk
-#-include device/samsung/lt02wifi/BoardConfig.mk
+# Platform
 TARGET_ARCH := arm
-TARGET_NO_BOOTLOADER := true
-TARGET_BOARD_PLATFORM := mrvl 
+TARGET_ARCH_VARIANT := armv7-a-neon
 TARGET_CPU_ABI := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
-TARGET_ARCH_VARIANT := armv7-a-neon
-TARGET_CPU_VARIANT := cortex-a7
-ARCH_ARM_HAVE_TLS_REGISTER := true
+TARGET_CPU_VARIANT := cortex-a9
+TARGET_BOARD_PLATFORM := mrvl
+TARGET_BOARD_PLATFORM_GPU := vivante-gc1000
+TARGET_BOOTLOADER_BOARD_NAME := PXA1088
+TARGET_NO_BOOTLOADER := true
+TARGET_NO_RADIOIMAGE := true
 
-TARGET_BOOTLOADER_BOARD_NAME := degaswifi
-TARGET_RECOVERY_FSTAB := device/samsung/degaswifi/recovery.fstab
-
-BOARD_KERNEL_CMDLINE := 
+# Kernel / boot image
 BOARD_KERNEL_BASE := 0x10000000
 BOARD_KERNEL_PAGESIZE := 2048
+BOARD_KERNEL_OFFSET := 0x00008000
+BOARD_RAMDISK_OFFSET := 0x01000000
+BOARD_KERNEL_TAGS_OFFSET := 0x00000100
+BOARD_KERNEL_CMDLINE := androidboot.hardware=pxa1088
+BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100 --dt device/samsung/degaswifi/prebuilt/dt.img
 
-# fix this up by examining /proc/mtd on a running device
-BOARD_BOOTIMAGE_PARTITION_SIZE := 0x105c0000
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x105c0000
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 0x105c0000
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 0x105c0000
+# Use prebuilt kernel by default (set TARGET_PREBUILT_KERNEL to override)
+TARGET_PREBUILT_KERNEL := device/samsung/degaswifi/prebuilt/zImage
+TARGET_FORCE_PREBUILT_KERNEL := true
+
+# Partitions
+BOARD_BOOTIMAGE_PARTITION_SIZE := 12582912
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 12582912
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2224029696
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 5230297088
+BOARD_CACHEIMAGE_PARTITION_SIZE := 209715200
 BOARD_FLASH_BLOCK_SIZE := 131072
-
-BOARD_HAS_NO_SELECT_BUTTON := true
-
-BOARD_CUSTOM_MKBOOTIMG := degas-mkbootimg
-BOARD_CUSTOM_BOOTIMG_MK := device/samsung/degaswifi/custom_mkbootimg.mk
-BOARD_MKBOOTIMG_ARGS := --dt device/samsung/degaswifi/recovery.img-dt
-#TARGET_PREBUILT_KERNEL := device/samsung/degaswifi/kernel
-TARGET_KERNEL_SOURCE := kernel/samsung/degaswifi
-TARGET_KERNEL_CONFIG := pxa1088_degaswifi_eur_defconfig
-TARGET_KERNEL_VARIANT_CONFIG := pxa1088_degaswifi_eur_tgalal
-
-#twrp
-DEVICE_RESOLUTION := 800x1280
-RECOVERY_SDCARD_ON_DATA := true
-RECOVERY_GRAPHICS_USE_LINELENGTH := true
-BOARD_HAS_NO_REAL_SDCARD := true
-
-#cwm
-TARGET_USERIMAGES_USE_EXT4 := true
-TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
 BOARD_USES_MMCUTILS := true
 BOARD_HAS_LARGE_FILESYSTEM := true
 BOARD_HAS_NO_MISC_PARTITION := true
-BOARD_HAS_NO_SELECT_BUTTON := true
 
-#Generic config
-MRVL_ION := true
-# The above lines are almost the same as Brownstone.
-# MMP3 Special
-BOARD_USE_VIVANTE_GRALLOC := true
-HDMI_SUPPORT_3D := true
+# Filesystems
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := false
+BOARD_SUPPRESS_SECURE_ERASE := true
 
-#BOARD_GFX_DRIVER_VERSION=4x
+# Recovery
+TARGET_RECOVERY_FSTAB := device/samsung/degaswifi/recovery.fstab
+TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
+TARGET_USE_CUSTOM_LUN_FILE_PATH := "/sys/class/android_usb/android0/f_mass_storage/lun/file"
 
-#DYNAMIC_ALSA_PARAMS := true
+# TWRP
+TW_THEME := portrait_mdpi
+TW_SCREEN_BLANK_ON_BOOT := true
+TW_NO_REBOOT_BOOTLOADER := true
+TW_HAS_DOWNLOAD_MODE := true
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+TW_USE_MODEL_HARDWARE_ID_FOR_DEVICE_ID := true
+TW_MAX_BRIGHTNESS := 255
+TW_DEFAULT_BRIGHTNESS := 160
+TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel/brightness"
+TW_INCLUDE_CRYPTO := false
+TW_INCLUDE_NTFS_3G := true
+TW_NO_LEGACY_PROPS := true
+TW_EXTRA_LANGUAGES := false
+TWRP_INCLUDE_LOGCAT := true
+TARGET_USES_LOGD := true
 
-#Enable marvell interface in SurfaceFlinger
-MRVL_INTERFACE_ANIMATION := true
-#ENABLE_HWC_GC_PATH := true
-
-#Launch DMS in SurfaceFlinger process
-MRVL_LAUNCH_DMS_IN_SURFACEFLINGER := true
-
-TARGET_FORCE_CPU_UPLOAD := true
-
-# Init
-TARGET_PROVIDES_INIT := true
-TARGET_PROVIDES_INIT_TARGET_RC := true
+# Device
+TARGET_OTA_ASSERT_DEVICE := degas,degaswifi,SM-T230,SM-T230NU
