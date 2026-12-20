@@ -17,7 +17,7 @@ BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_RAMDISK_OFFSET := 0x01000000
 BOARD_KERNEL_TAGS_OFFSET := 0x00000100
 BOARD_KERNEL_CMDLINE := androidboot.hardware=pxa1088
-BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100 --dt device/samsung/degaswifi/prebuilt/dt.img
+BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100 --dtb device/samsung/degaswifi/prebuilt/dt.img
 
 # Use prebuilt kernel by default (set TARGET_PREBUILT_KERNEL to override)
 TARGET_PREBUILT_KERNEL := device/samsung/degaswifi/prebuilt/zImage
