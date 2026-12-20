@@ -1,0 +1,2 @@
+add_lunch_combo omni_degaswifi-eng
+add_lunch_combo omni_degaswifi-userdebug
